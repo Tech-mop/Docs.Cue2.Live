@@ -1,37 +1,32 @@
 ---
 sidebar_label: OSC overview
 title: OSC overview
-cue2_version: v0.1.1:StripyHat
-description: Layers of OSC control in Cue2.
+cue2_version: v0.2.0:Heaviside
+description: The four ways Cue2 uses OSC.
 ---
 
 # OSC overview
 
-Cue2 uses OSC in four complementary ways:
+OSC (Open Sound Control) is a simple network message: an address like `/Go`, optionally with values. Cue2 uses it in four ways:
 
-```text
-1. OSC Input Map     → app actions (Go, Save, Undo…)
-2. Built-in commands → /GoNum, /StopSelected, /Layer/…, queries…
-3. Per-cue triggers  → exact address GO on a shell
-4. OSC send comps    → cues emit messages on named connections
-```
+| | Direction | Where you set it up |
+|--|-----------|---------------------|
+| **Built-in commands** – `/GoNum 12`, `/StopSelected`, `/Layer/1/pos`, queries… | In | Always available when the listener is on. [Reference](./osc-command-reference.md) |
+| **Cue OSC triggers** – an exact address GOs one cue | In | Shell inspector → Triggers. [Triggers](../fundamentals/triggers.md#osc) |
+| **OSC Input Map** – an address triggers an app action (GO, Stop All, Save…) | In | Settings → Connections → OSC Listener → OSC Input Map. [Input Map](./osc-input-map.md) |
+| **OSC send** – a cue sends a message | Out | Settings → Connections → OSC Connections, then the Connection tab. [OSC send](../control/osc-send.md) |
 
-Enable **OSC listen** for inbound control. Configure **connections** for outbound.
+Incoming messages are tried in that order, and the first match wins. See [OSC listener](./osc-listen.md#what-happens-to-a-message).
 
-## Factory Input Map paths (subset)
+Cue2 can also receive and send timecode over OSC. See [Timecode](../settings/timecode.md).
 
-| Action | Default path |
-|--------|--------------|
-| Go | `/Go` |
-| Stop all | `/StopAll` |
-| Pause all | `/PauseAll` |
-| Resume all | `/ResumeAll` |
-| Select all | `/SelectAll` |
-| Select next/previous | `/SelectNext`, `/SelectPrevious` |
-| Save | `/Save` |
-| Undo / Redo | `/Undo`, `/Redo` |
+## Quick start
+
+1. **Settings → Connections → OSC Listener**: tick **Enable OSC Listener** and note the **UDP port** (8000) and **Local IPv4**.
+2. On the remote device, send `/Go` to that address and port.
+3. Watch the **OSC Receive Monitor** to see it arrive.
 
 ## Related
 
-- [Command reference](./osc-command-reference.md)  
-- [Remote GO tutorial](../tutorials/osc-go.md)  
+- [OSC to GO tutorial](../tutorials/osc-go.md)
+- [OSC command reference](./osc-command-reference.md)

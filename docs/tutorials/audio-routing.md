@@ -1,7 +1,7 @@
 ---
 sidebar_label: Routing audio
 title: Tutorial — Audio routing
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Output patches and per-cue routing matrix.
 ---
 
@@ -11,7 +11,7 @@ description: Output patches and per-cue routing matrix.
 
 ### 1. Build a patch
 
-1. **Settings → Audio output patch**.  
+1. **Settings → Audio → Audio Output Patch**.  
 2. Create or select a patch.  
 3. Map patch **buses/outputs** to device channels.  
 4. Open the required audio devices for the session.

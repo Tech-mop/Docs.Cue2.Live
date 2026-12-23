@@ -1,7 +1,7 @@
 ---
 sidebar_label: Groups & nesting
 title: Tutorial — Groups and nesting
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Group selected cues under a parent shell.
 ---
 
@@ -18,7 +18,7 @@ description: Group selected cues under a parent shell.
 
 ## Remember
 
-Continue/Follow targets the **next sibling at the same level**, not “whatever is next visually” across parents.
+Auto-continue and Auto-follow target the **next sibling at the same level**, not “whatever is next visually” across parents.
 
 ## Learn more
 

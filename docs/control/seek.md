@@ -1,21 +1,24 @@
 ---
 sidebar_label: Seek
-title: Control seek
-cue2_version: v0.1.1:StripyHat
-description: Absolute and relative seek via control components.
+title: Seek controls
+cue2_version: v0.2.0:Heaviside
+description: Jump playing audio or video on another cue to a time.
 ---
 
-# Control seek
+# Seek controls
 
-Seek control moves playing audio/video on the target cue.
+A **Seek** control jumps the **playing** audio and video of its target cue to a new time.
 
-| Mode | Meaning |
-|------|---------|
-| Absolute | Jump to time T seconds |
-| Relative | Offset by ±Δ seconds |
+| Setting | What it does |
+|---------|--------------|
+| **Mode** | **Absolute**: go to this time in the media. **Relative**: move forward (`+`) or back (`−`) from where it is now. |
+| **Time** | The time, e.g. `1:30.000` or `90`. |
 
-Equivalent network forms exist under OSC (`/Seek…`, `/SeekRel…`).
+Only cues with audio or video (or groups that contain them) can be targets. Seeking a group seeks its children along the group's timeline. If the target isn't playing, a warning is written to the log.
+
+You can also seek with OSC: `/SeekID`, `/SeekRelID`, `/SeekNum` and `/SeekRelNum`. See the [OSC command reference](../networking/osc-command-reference.md#seek).
 
 ## Related
 
-- [OSC command reference](../networking/osc-command-reference.md)  
+- [Control components](./control-components.md)
+- [Audio timeline](../audio/timeline.md)

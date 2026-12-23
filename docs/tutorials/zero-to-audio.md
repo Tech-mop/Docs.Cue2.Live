@@ -1,7 +1,7 @@
 ---
 sidebar_label: Zero to audio
 title: Tutorial — Zero to audio
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Create a session, add an audio file, assign output, and GO.
 ---
 
@@ -28,9 +28,9 @@ File → **New Session**.
 
 ### 2. Add a file
 
-Drag the audio file onto the cuelist (or create a cue and assign the file in the Audio inspector).
+Drag the audio file onto the cuelist (or create a cue, open the **Audio** tab and press **Select File**).
 
-Cue2 creates a cue shell with an **audio component**, reads metadata, and can generate a waveform.
+Cue2 creates a cue with an **audio component**, named after the file, and draws its waveform in the **Timeline**.
 
 <!-- IMAGE: tutorials/zero-to-audio-02-drop.gif
      Caption: Drag an audio file from Finder onto the cuelist.
@@ -41,9 +41,9 @@ Cue2 creates a cue shell with an **audio component**, reads metadata, and can ge
 
 Open the **Audio** inspector tab.
 
-1. Open **Settings → Audio output patch** if you have no patch yet.  
+1. If you have no patch yet, press **Setup Audio Patches** (or open **Settings → Audio → Audio Output Patch**).  
 2. Ensure the destination device is available/open.  
-3. On the component, choose a **patch** (preferred) or **direct output** device.
+3. In the **Output** menu choose a **patch** (best) or a **Direct Output** device.
 
 Without an assigned output, the cue will not be heard.
 
@@ -51,7 +51,7 @@ Without an assigned output, the cue will not be heard.
 
 Select the cue and press **Space** (or click GO).
 
-Watch the **active cues** area for progress. Adjust volume on the component if needed.
+Watch the **active cues** area for progress. Adjust **Vol** in the Audio tab if needed.
 
 <!-- IMAGE: tutorials/zero-to-audio-04-go.gif
      Caption: Press Space / GO — cue appears in Active Cues.
@@ -64,13 +64,13 @@ Press **Escape** (Stop all) or stop from the active list.
 
 ## What you learned
 
-- Dropping media creates components on shells  
+- Dropping media creates a cue with a component  
 - Audio needs a patch or direct device  
 - GO / Stop all drive transport  
 
 ## Next steps
 
-- [Audio components](../audio/audio-components.md)  
+- [Audio cues](../audio/audio-components.md)  
 - [Output patches](../audio/output-patches.md)  
 - [Audio routing tutorial](./audio-routing.md)  
 - [Technical signal path](../audio/technical-signal-path.md)  

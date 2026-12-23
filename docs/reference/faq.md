@@ -1,7 +1,7 @@
 ---
 sidebar_label: FAQ
 title: FAQ
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Short answers to common questions.
 ---
 
@@ -9,11 +9,11 @@ description: Short answers to common questions.
 
 ### Why is there no sound?
 
-Assign a patch or direct device, open the device, check master/volume, confirm the cue is armed. See [Audio troubleshooting](../audio/troubleshooting.md).
+Check the cue's **Output** (a patch or device), that the device is open in **Settings → Audio → Open devices**, the master volume and **Mute all outputs**, the cue's volume and routing matrix, and that the cue is armed. See [Audio troubleshooting](../audio/troubleshooting.md).
 
 ### Why is the output black?
 
-Assign a target layer, ensure an output window is visible, check opacity. Use the canvas test pattern to verify screens.
+Check the cue's target layer, that its screen has an output in the Canvas Editor, that **Close all displays** and **Blackout** (Settings → Video/Image) are off, and the opacity. Turn on the canvas **Test Pattern** to check the screens.
 
 ### Can one cue play audio and video together?
 
@@ -25,7 +25,7 @@ No. Undo restores document state only.
 
 ### Are keyboard shortcuts saved in the show?
 
-No. They are app preferences. Per-cue hotkeys **are** saved in the show.
+No. They are a [Cue2 Preference](../settings/cue2-preferences.md) on this computer. Per-cue hotkeys, and the OSC and MIDI Input Maps, **are** saved in the show.
 
 ### How do I make a show portable?
 
@@ -42,7 +42,23 @@ Always test show-critical media on the playback machine with the same Cue2 build
 
 ### Why don't MIDI devices appear?
 
-Enable MIDI in **Settings → MIDI**, add the port to the session, and confirm the log has no RtMidi load error. On Linux, install ALSA (`libasound2` / `libasound2t64`). Device names are per machine — reselect after moving a show. See [MIDI overview](../networking/midi-overview.md).
+Add the port in **Settings → Connections → MIDI**, switch on **Enable MIDI**, and check the startup error dialog or log for a MIDI load error. On Linux, install ALSA (`libasound2` / `libasound2t64`). Device names are per machine — reselect after moving a show. See [MIDI overview](../networking/midi-overview.md).
+
+### Can I fire cues from timecode?
+
+Yes. Add a timecode input in [Settings → Timecode](../settings/timecode.md) and give cues a [timecode trigger](../fundamentals/triggers.md#timecode).
+
+### Can I run sound effects from a grid of buttons?
+
+Yes, use a [button board](../fundamentals/button-boards.md).
+
+### Can I use a live microphone?
+
+Yes, with an [audio input cue](../audio/audio-input.md).
+
+### How do I stop people editing during the show?
+
+Turn on [Show Mode](../fundamentals/show-mode.md).
 
 ### Where is the OSC list?
 

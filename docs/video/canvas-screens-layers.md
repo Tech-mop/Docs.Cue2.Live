@@ -1,7 +1,7 @@
 ---
 sidebar_label: Canvas, screens & layers
 title: Canvas, screens, and layers
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Virtual stage, output windows, and target layers.
 ---
 
@@ -27,7 +27,9 @@ Canvas (pixel size, test pattern flag)
 
 ## Screens
 
-Each screen corresponds to an **output window** managed by the displays system. Position the screen rectangle on the canvas to choose which stage region that window shows.
+Each screen is an **output window**. Its **Output** is a physical display, a movable **Window**, or a **Virtual Output** (no window). Position the screen's rectangle on the canvas to choose which part of the picture that window shows. Screens side by side make one wide picture.
+
+If a display is unplugged, its output window closes; when the display comes back, the window reopens on it rather than jumping to another screen.
 
 ## Layers
 
@@ -36,9 +38,12 @@ Each screen corresponds to an **output window** managed by the displays system. 
 | Id | Target for components and OSC `/Layer/{id}/…` |
 | Name | Operator label |
 | Position / size | Geometry on the canvas |
-| Locked | Blocks interactive and OSC moves |
+| Locked | Blocks Translate Layer cues and OSC moves |
+| Transparent | See-through background so lower layers show |
 
-Control components can **translate** layer geometry over time. OSC can set pos/size when unlocked.
+Layers are drawn in the order of the list: use **↑** / **↓** in the Canvas Editor to bring one to the front. [Translate Layer](../control/layer-translate.md) cues can move or resize a layer during the show, and OSC can set its position and size when it is unlocked.
+
+In the Canvas Editor, clicking again on a spot where screens or layers overlap cycles through them. See [Canvas Editor](../settings/canvas-editor.md).
 
 ## Related
 

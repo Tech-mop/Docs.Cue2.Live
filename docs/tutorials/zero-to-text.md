@@ -1,7 +1,7 @@
 ---
 sidebar_label: Zero to text
 title: Tutorial — Zero to text
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Display a text overlay on a video layer.
 ---
 
@@ -13,7 +13,7 @@ Put readable text on a target layer.
 
 1. Ensure a **target layer** exists ([canvas editor](../settings/canvas-editor.md)).  
 2. Create a cue (Ctrl+N).  
-3. Add a **Text** component (Text inspector).  
+3. In the **Text** tab press **Add Text Component**.  
 4. Enter content. Optionally enable **BBCode** for rich markup.  
 5. Assign the **target layer**.  
 6. Set **duration** (seconds), or `0` to hold until stop.  
@@ -28,10 +28,11 @@ Put readable text on a target layer.
 ## Tips
 
 - Use outline and contrast colours over bright video.  
-- Prefer system font family names that exist on the playback machine, or embed a font file path for consistency.  
-- Stack text and video by using separate layers or the same layer depending on draw order in your layout.
+- Use a font that is installed on the playback computer too, or stay with the default font.  
+- Put text on a layer above the video layer so it is drawn on top.
+- Use **Fade in** / **Fade out** with an S-Curve for gentle caption changes.
 
 ## Learn more
 
-- [Text overlays](../video/text-overlays.md)  
+- [Text cues](../video/text-overlays.md)  
 - [Canvas, screens & layers](../video/canvas-screens-layers.md)  

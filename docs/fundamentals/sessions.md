@@ -1,67 +1,95 @@
 ---
 sidebar_label: Sessions & showfiles
 title: Sessions and showfiles
-cue2_version: v0.1.1:StripyHat
-description: Creating, saving, and moving Cue2 sessions (.c2).
+cue2_version: v0.2.0:Heaviside
+description: Creating, opening, saving, autosaving and moving Cue2 shows (.c2 files).
 ---
 
 # Sessions and showfiles
 
-## New, open, save
+A **session** is the show you have open. When you save it, Cue2 writes a **showfile** with the `.c2` extension. Cue2 has one show open at a time.
 
-| Action | Menu | Notes |
-|--------|------|--------|
-| New session | File → New Session | Empty cuelist; resets cue id allocator |
-| Open | File → Open… | Loads a `.c2` file |
-| Save | File → Save | Writes current session |
-| Save as | File → Save As… | Choose a new path |
+## New, open and save
 
-## Showfile format (`.c2`)
+| Action | Menu | Shortcut |
+|--------|------|----------|
+| New show | File → New Session | (unbound) |
+| Open a show | File → Open… | Ctrl+O |
+| Open a recent show | File → Open Recent | |
+| Save | File → Save | Ctrl+S |
+| Save under a new name or folder | File → Save As… | Ctrl+Shift+S |
 
-Showfiles are versioned dictionaries stamped with:
+You can also double-click a `.c2` file in your file browser. Only one copy of Cue2 runs at a time: if Cue2 is already open, the show is passed to the running copy.
 
-| Field | Meaning |
-|-------|---------|
-| `formatVersion` | Schema version for migrations (currently **1**) |
-| `appVersion` | Semantic app version that last fully owned the save |
-| `appVersionFull` | Human-readable version string |
+A new show has one empty cuelist called **Cue List** and a **Default Patch** for audio. Saving a show that has never been saved opens **Save As**.
 
-If you open a file from a **newer** schema than your build understands, Cue2 may warn and ask before loading. Opening without migrating does not claim schema ownership (an `openedByAppVersion` diagnostic may be stored). See [Showfile format](../reference/showfile-format.md).
+If you start a new show, open another, or quit with unsaved changes, Cue2 asks: **Save & close**, **Close** (discard changes) or **Cancel**.
+
+**Settings → Cue2 Preferences → Startup** chooses whether Cue2 opens the last showfile (the default) or starts a new one.
+
+## Safe saving
+
+- Cue2 writes the show to a temporary file first and only swaps it in once it is fully on disk. A crash, power cut or full drive during a save cannot leave a broken showfile.
+- The previous version is kept next to it as **`yourshow.c2.bak`**. If a showfile ever fails to open, the log points to the `.bak`; copy it to a name ending in `.c2` to open it.
+- Edits made while a save is running stay marked as unsaved.
+- If a **Save As** fails, the show keeps its old name and location.
+
+## Autosave and backups
+
+**Settings → Cue2 Preferences** controls autosave for every show on this computer:
+
+| Setting | Default | Meaning |
+|---------|---------|---------|
+| **Autosave Interval** | 5 min | Minutes between autosaves. `0` turns autosave off. |
+| **Backup Depth** | 3 | How many timestamped autosave copies to keep in the show's `Backups` folder. |
+
+Autosave only runs when there are unsaved changes and the show has been saved at least once. It waits while cues are starting, so it never competes with a GO (it waits up to two minutes before saving anyway).
+
+## Opening shows from other versions
+
+Showfiles record the format and the Cue2 version that saved them.
+
+- A show saved by another **0.2.x** release, or by **0.1**, opens straight away. The format has not changed, and 0.1 shows (which had a single cuelist) open as one cuelist tab.
+- If the file uses a **different format**, a **Showfile Version Differs** window asks you to make a backup first. Choose **Attempt Open** or **Cancel**.
+
+See [Showfile format](../reference/showfile-format.md).
 
 ## What is inside a showfile
 
-- Cuelist structure and every cue’s shell + component data  
-- Show settings slices: general scalars, cue/component defaults, audio patches, open devices, displays/canvas, OSC/MIDI **show** input maps, playback prefs  
-- Media paths (absolute or show-relative)
+- Every cuelist and button board, and every cue with its components
+- Show settings: General, Audio, audio output and input patches, Video/Image, canvas, OSC and MIDI connections and input maps, timecode, and the cue defaults
+- Show Mode on or off
+- Paths to your media files (relative to the show folder when media backup is on)
 
-**Not** in the showfile:
+**Not** in the showfile (saved per user on this computer, see [Cue2 Preferences](../settings/cue2-preferences.md)):
 
-- Keyboard Input Map (app preference)  
-- UI locale  
-- User cue **library** (`user://library/`)
+- Keyboard shortcuts (Input Map)
+- Language, theme, UI scale
+- Autosave and undo settings, recent files
+- The cue [library](./library.md)
 
-## Media paths and portability
+## Media and portability
 
-By default, **media backup** can copy used audio/video/images into folders next to the showfile and rewrite cues to relative paths such as `Audio/song.wav`. That makes the show folder movable as a unit.
+With **Backup media** on (Settings → General, on by default), used audio, video and images are copied into `Audio`, `Video` and `Images` folders next to the showfile, and cues point at those copies. The show folder can then be moved as a unit.
 
-| Tool | Location |
-|------|----------|
-| Toggle backup | Settings → General → media backup |
-| Force copy | Show Files → Copy Media into Show Folder |
-| Verify | Show Files → Check File Presence |
-| Reveal | Show Files → Open Show Folder |
+| Tool | Where |
+|------|-------|
+| Turn backup on or off | Settings → General → Backup media |
+| Copy now | File → Show Files → Copy Media into Show Folder |
+| Check for missing files | File → Show Files → Check File Presence |
+| Open the folder | File → Show Files → Open Show Folder |
 
-See [Media backup tutorial](../tutorials/media-backup.md) and [Media backup layout](../reference/media-backup-layout.md).
+See [Media backup](../tutorials/media-backup.md) and [Media backup layout](../reference/media-backup-layout.md).
 
-## Moving a show between machines
+## Moving a show to another computer
 
-1. Prefer a show folder with backup-enabled relative media.  
-2. Copy the entire folder.  
-3. Open the `.c2` on the destination.  
-4. Re-check audio devices, MIDI devices, and display layout — hardware names differ per machine.  
-5. Re-open required audio devices and confirm patches.
+1. Turn on media backup and save, so all media is inside the show folder.
+2. Copy the whole show folder.
+3. Open the `.c2` on the other computer.
+4. Check audio devices in your output and input patches, MIDI devices, timecode devices and the canvas screens. Device and display names differ between machines; the footer **Devices** button turns red if something is missing.
 
 ## Related
 
 - [Undo & redo](./undo-redo.md)
+- [Showfile format](../reference/showfile-format.md)
 - [General settings](../settings/general.md)

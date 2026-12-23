@@ -1,7 +1,7 @@
 ---
 sidebar_label: Technical — Mixing
 title: Technical — Mixing engine
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: AudioMixMatrix rules for volume, pan, routing, and patches.
 ---
 
@@ -13,12 +13,15 @@ description: AudioMixMatrix rules for volume, pan, routing, and patches.
 
 ```text
 source[frame, ch]
+  × timelineVolume        // node curve, relative to the cue
   × componentVolume
   × masterVolume
   × panGain[ch]          // stereo only
   → route through CuePatch matrix into bus gains
+  × patchVolume           // patch submaster
   → map buses through AudioOutputPatch to device channels
   → sum into output[frame, outCh]
+  → output protection (max-level clamp, min-level floor)
 ```
 
 ## Pan
@@ -27,7 +30,7 @@ Equal-power stereo balance; see [Levels, pan & fades](./levels-and-fades.md). `G
 
 ## Routing matrix
 
-When a `CuePatch` is present, source channels are combined into patch buses by the matrix coefficients. Missing routing falls back to straightforward channel mapping behaviour defined in the mix implementation.
+When a `CuePatch` is present, source channels are combined into patch buses by the matrix coefficients (cells are −60…0 dB in the UI, linear 0…1 in the engine). A new matrix starts as a one-to-one map. Audio input cues have a single mono **Submaster** row.
 
 ## Output patch vs direct
 
@@ -39,11 +42,11 @@ When a `CuePatch` is present, source channels are combined into patch buses by t
 
 ## Multi-cue summing
 
-Each active playback mixes into shared device buffers. There is no automatic bus compressor — peak management is operator-side (levels, fewer simultaneous cues, headroom).
+Each active playback mixes into shared device buffers. Output protection clamps peaks above **Max level** and zeros anything below **Min level**, but there is no compressor or limiter with release; peak management is still operator-side (levels, fewer simultaneous cues, headroom).
 
 ## Control interaction
 
-Runtime fades from control components / OSC adjust effective levels on active instances. Programmed component volume remains the document value unless the inspector commits a change.
+Runtime fades from control components / OSC adjust effective levels on active instances (volume, pan, matrix cells, play rate and pitch). They act on the playing instance only; the programmed component values stay as saved. When several control fades target the same property on one cue, the newest fade takes over.
 
 ## Related
 

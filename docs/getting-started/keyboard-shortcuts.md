@@ -1,17 +1,17 @@
 ---
 sidebar_label: Keyboard shortcuts
 title: Keyboard shortcuts
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Default keyboard Input Map actions in Cue2.
 ---
 
 # Keyboard shortcuts
 
-Shortcuts are bound through Cue2’s **Input Map** (an app preference). Rebind, clear, or reset them in **Cue2 Preferences**. The tables below list **factory defaults**.
+Shortcuts are set in the **Input Map**, a [Cue2 Preference](../settings/cue2-preferences.md) saved on this computer, not in the show. Change them in **Settings → Cue2 Preferences → Input Map**: click a binding and press the new key (Esc cancels). Each action has **Reset** and **Clear** buttons. The tables below list the **factory defaults**.
 
 Where a shortcut shows **Ctrl**, an internal command-or-control remap is used: **⌘** on macOS, **Ctrl** on Windows and Linux. Keys without a modifier (Space, Escape, arrows, `[`, `]`, `=`, `-`, `.`) are the same on every platform.
 
-**Undo** and **Redo** still work when a text field has focus. Other shortcuts are paused while you type so they do not steal keystrokes.
+While a text field has focus, or a dropdown list is open, most shortcuts are paused so they do not steal keystrokes or edit the show instead of your text. That includes **Undo** and **Redo**, and **Copy**, **Paste**, **Cut**, **Select All** and **Duplicate**: in a text field those keys edit the text. Only **Save**, **Save As**, **Open**, **New**, **Settings** and **Log** still work while you type. Shortcuts from the [MIDI Input Map](../networking/midi-input-map.md) are paused too; the [OSC Input Map](../networking/osc-input-map.md) still works.
 
 The same action names can also be bound to MIDI or OSC in the show’s [MIDI Input Map](../networking/midi-input-map.md) and [OSC Input Map](../networking/osc-input-map.md). Some playback and mode actions ship with factory OSC addresses (`/Go`, `/StopAll`, `/PauseAll`, `/ResumeAll`, `/SelectAll`, `/SelectNext`, `/SelectPrevious`, `/Save`, `/Undo`, `/Redo`, `/EditMode`, `/ShowMode`).
 
@@ -39,7 +39,7 @@ The same action names can also be bound to MIDI or OSC in the show’s [MIDI Inp
 |--------|---------|----------------|
 | Create cue | Ctrl+N | `CreateCue` |
 | Group selected | Ctrl+G | `GroupSelectedCues` |
-| Delete | Delete | `DeleteCue` |
+| Delete | Delete, Backspace, or Ctrl+Backspace (⌘⌫ on macOS) | `DeleteCue` |
 | Duplicate | Ctrl+D | `DuplicateSelectedCues` |
 | Cut | Ctrl+X | `CutSelectedCues` |
 | Copy | Ctrl+C | `CopySelectedCues` |
@@ -66,7 +66,7 @@ The same action names can also be bound to MIDI or OSC in the show’s [MIDI Inp
 | Enter edit mode | Unbound | `EditMode` |
 | Enter show mode | Unbound | `ShowMode` |
 
-**Show mode** locks cue and cuelist editing (inspectors hidden, structural edits blocked). `ToggleShowMode` flips the current state. `EditMode` and `ShowMode` enter that state directly — they have no factory keyboard keys, but they are in the Input Map so OSC or MIDI can force edit or show without toggling.
+**Show mode** locks cue and cuelist editing (inspectors hidden, structural edits blocked). See [Show Mode](../fundamentals/show-mode.md). `ToggleShowMode` flips the current state. `EditMode` and `ShowMode` enter that state directly — they have no factory keyboard keys, but they are in the Input Map so OSC or MIDI can force edit or show without toggling.
 
 ## History
 
@@ -74,6 +74,10 @@ The same action names can also be bound to MIDI or OSC in the show’s [MIDI Inp
 |--------|---------|----------------|
 | Undo | Ctrl+Z | `Undo` |
 | Redo | Ctrl+Shift+Z | `Redo` |
+
+## Menu-only commands
+
+Some commands have no shortcut but are in the menus: **View → Fullscreen**, **View → Mute All Audio**, **View → Blackout Video**, **View → Close Displays**, **File → Show Files**.
 
 ## Per-cue hotkeys
 

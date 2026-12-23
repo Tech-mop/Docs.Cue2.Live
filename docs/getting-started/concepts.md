@@ -1,7 +1,7 @@
 ---
 sidebar_label: Concepts
 title: Concepts in five minutes
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Sessions, cue shells, components, playhead, and GO.
 ---
 
@@ -9,13 +9,15 @@ description: Sessions, cue shells, components, playhead, and GO.
 
 ## Session and showfile
 
-A **session** is the live show you edit and run. When you save, Cue2 writes a **`.c2` showfile** containing the cuelist, show settings (patches, canvas, OSC/MIDI maps, defaults), and references to media paths.
+A **session** is the live show you edit and run. When you save, Cue2 writes a **`.c2` showfile** containing your cuelists and button boards, show settings (patches, canvas, OSC/MIDI maps, timecode, defaults), and references to media paths.
 
-App-only preferences (keyboard shortcuts, language, UI scale) stay on the machine under user data — they are **not** stored in the showfile and therefore persist between sessions.
+[Cue2 Preferences](../settings/cue2-preferences.md) (keyboard shortcuts, language, UI scaling, theme, autosave) stay on the computer under user data. They are **not** stored in the showfile and carry over from show to show.
 
-## Cuelist
+## Cuelists and button boards
 
-The **cuelist** is the ordered list of cues in the main window. You select cues here, GO the playhead selection, nest groups, and multi-edit shells when multi-edit is enabled.
+The **cuelist** is the ordered list of cues in the main window. You select cues here, GO the playhead, nest groups, and edit several cues at once. A show can have **several cuelists**, each in its own tab: for example the main show, preshow and a spare list for effects. See [Cuelist](../fundamentals/cuelist.md).
+
+A **[button board](../fundamentals/button-boards.md)** is a tab that shows cues as a grid of big buttons, for sound effects and spot cues you fire out of order.
 
 ## Cue (shell)
 
@@ -30,10 +32,12 @@ What the shell defines:
 | **Colour** | UI colour in the list and active cue. Useful for visual grouping. |
 | **Pre-wait** | Delay after GO before content starts |
 | **Duration** | Content duration (derived from components / children when applicable) |
-| **Post-wait** | Delay used by Continue / Follow sequencing |
-| **Follow mode** | None, Continue, or Follow — see [Cue sequences](../fundamentals/cue-sequences.md) |
+| **Post-wait** | Delay before the next cue when using Auto-continue or Auto-follow |
+| **Continue** | None, Auto-continue or Auto-follow. See [Cue sequences](../fundamentals/cue-sequences.md) |
 | **Armed** | When disarmed, GO does not trigger cue content |
 | **Skip if disarmed** | When disarmed, the playhead skips this cue instead of standing on it |
+| **Only one active instance** | A new GO stops the previous copy first |
+| **Solo** | Stops other cues when this one starts |
 | **Notes** | Operator notes |
 | **Memo** | When enabled, the list row becomes a single notes field instead of the standard shell layout |
 
@@ -47,12 +51,14 @@ Mixed-type cues are supported, but it is best practice to keep one component typ
 
 | Type | Purpose |
 |------|---------|
-| Audio | File playback through patches / devices |
+| Audio | Play a sound file through an output patch or device |
+| Audio input | Pass a live microphone or line input through |
 | Video | Movie or still image on a target layer |
-| Text | Overlay text on a target layer |
+| Text | Text (titles, captions) on a target layer |
 | OSC | Send a message on a named connection |
-| MIDI output | Send Note/CC/Program on a session device |
-| Control | GO/stop/fade/seek another cue or move a layer |
+| MIDI output | Send Note/CC/Program on a MIDI port |
+| Timecode | Play, pause or set a timecode clock |
+| Control | GO, stop, fade, devamp or seek another cue, or move a layer |
 
 See [Component types](../reference/component-types.md).
 
@@ -65,13 +71,17 @@ Exact playhead advancement after GO respects **armed** and **skip if disarmed**.
 
 ## GO and active cues
 
-**GO** starts the selected cue’s sequence: pre-wait → content → (optional) chain to the next sibling via Continue/Follow. Running instances appear in the **active cues** area so you can monitor and stop them.
+**GO** starts the selected cue’s sequence: pre-wait → content → (optional) chain to the next sibling via Auto-continue or Auto-follow. Running instances appear in the **active cues** area so you can monitor and stop them.
+
+## Edit mode and Show Mode
+
+Normally you are in **edit mode**: everything can be changed. Switch to **[Show Mode](../fundamentals/show-mode.md)** (Ctrl+Shift+E / ⌘⇧E) for the performance: inspectors are hidden and the show can't be changed by accident.
 
 ## Grouping
 
 Shells nest in parent/child relationships. Any shell can be reordered as a child of another shell. Triggering a parent also starts its children (and their children) when the parent’s content phase begins. If you GO a child, the playhead moves to its next sibling. If that child is the last in the group, the playhead walks out to the next cue after the parent.
 
-Continue/Follow still chain to the **next sibling at the same nesting level**. See [Groups](../fundamentals/groups.md).
+Auto-continue and Auto-follow chain to the **next sibling at the same nesting level**. See [Groups](../fundamentals/groups.md).
 
 ## Diagram
 
@@ -79,10 +89,10 @@ Continue/Follow still chain to the **next sibling at the same nesting level**. S
 flowchart LR
   GO[GO] --> Pre[Pre-wait]
   Pre --> Content[Components run]
-  Content --> Mode{Follow mode}
+  Content --> Mode{Continue}
   Mode -->|None| Done[Stop sequence]
-  Mode -->|Continue| ArmC[Arm next when content starts]
-  Mode -->|Follow| ArmF[Arm next when content ends]
+  Mode -->|Auto-continue| ArmC[Arm next when content starts]
+  Mode -->|Auto-follow| ArmF[Arm next when content ends]
   ArmC --> PostWait[This cue's post-wait]
   ArmF --> PostWait
   PostWait --> Next[Next cue starts]

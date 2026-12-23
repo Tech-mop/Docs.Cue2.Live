@@ -1,7 +1,7 @@
 ---
 sidebar_label: MIDI trigger a cue
 title: Tutorial — MIDI trigger a cue
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Start a cue from a MIDI note or CC.
 ---
 
@@ -9,13 +9,14 @@ description: Start a cue from a MIDI note or CC.
 
 ## Steps
 
-1. **Settings → MIDI**: open the session input device you will use.  
-2. Select a cue → **Shell** inspector → MIDI trigger.  
-3. Enable the trigger.  
-4. Choose message type (e.g. Note On), channel, and note number.  
-5. Leave “match value” off unless you need exact velocity/CC value.  
-6. Optionally filter to one device name.  
-7. Arm the cue and send MIDI from your controller.
+1. **Settings → Connections → MIDI**: add your controller under **Add input:** and switch on **Enable MIDI**.  
+2. Select a cue. In the Shell inspector, find **Triggers → MIDI**.  
+3. Tick **MIDI**.  
+4. Press **Capture** and hit the key or pad on your controller. Or set the type (e.g. Note On), channel (0 = any) and note number by hand.  
+5. Leave **Val** off unless you need an exact velocity or CC value.  
+6. Make sure the cue is armed, then press the key on your controller.
+
+To make a controller run the main GO instead of one cue, use the [MIDI Input Map](../networking/midi-input-map.md).
 
 
 ## Learn more

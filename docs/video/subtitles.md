@@ -1,25 +1,38 @@
 ---
-sidebar_label: Subtitles
-title: Subtitles
-cue2_version: v0.1.1:StripyHat
-description: Text-based subtitle tracks and sidecar files.
+sidebar_label: Subtitles & captions
+title: Subtitles and captions
+cue2_version: v0.2.0:Heaviside
+description: Show a video's text subtitles, or a subtitle file beside it, through a text component.
 ---
 
-# Subtitles
+# Subtitles and captions
 
-Cue2 can load **text-based** subtitle / caption data:
+Cue2 can show **text** subtitles that belong to a video, in time with the picture, using a [text component](./text-overlays.md) on the same cue for the look.
 
-- Embedded subtitle streams in a container (via FFmpeg)  
-- External sidecar files (`.srt`, `.vtt`, `.ass`, …) parsed as text  
+## Where subtitles come from
 
-Sidecar subtitle files are **not** in the main audio/video/image media extension lists; attach them from the video/subtitle UI rather than expecting a new media cue from drop.
+- **Inside the video file**: text subtitle tracks in the container (e.g. MKV or MP4 with SRT/ASS/mov_text tracks).
+- **A file next to the video** with the same base name: `.srt`, `.vtt`, `.webvtt`, `.ass`, `.ssa`, `.sub`, `.sbv`, `.lrc`, `.ttml` or `.dfxp`. A language part in the name is recognised, e.g. `show.en.srt` next to `show.mp4`.
 
-Bitmap subtitle codecs are **not** supported.
+Picture-based subtitles (DVD/Blu-ray bitmap tracks) are not supported.
 
-## Presentation
+## Showing them
 
-Cues are loaded into timed entries, then queried against the **presentation clock** (`GetTextAtUs`). Display is tied to the video’s media time, not wall clock.
+When a video has text subtitles, the Visual inspector shows a **Captions:** row.
+
+1. If the cue has no text component yet, press **+ Text**.
+2. Tick **Link to Text**.
+3. Choose the track from the menu.
+4. Style the captions in the **Text** tab: layer, font, size, outline, background.
+
+While the video plays, the text shows the caption for the current moment of the video. Captions follow the video's own time, so they stay in sync through rate changes, seeks and loops. The text's duration follows the video.
+
+## Moving the show
+
+Media backup copies the video but not a subtitle file next to it. Copy subtitle files into the show's `Video` folder yourself, next to the copied video, with the same base name.
 
 ## Related
 
-- [Decode & present](./technical-decode-and-present.md)  
+- [Text cues](./text-overlays.md)
+- [Video cues](./video-components.md)
+- [Technical: decode & present](./technical-decode-and-present.md)

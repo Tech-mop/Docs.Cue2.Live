@@ -1,40 +1,60 @@
 ---
-sidebar_label: Component defaults
-title: Component defaults
-cue2_version: v0.1.1:StripyHat
-description: Defaults for new audio, video, and text components.
+sidebar_label: Audio, Video, Text Defaults
+title: Audio, Video and Text Defaults
+cue2_version: v0.2.0:Heaviside
+description: Starting values for new audio, video/image and text components.
 ---
 
-# Component defaults
+# Audio, Video and Text Defaults
 
-## Audio
+Under **Settings → Cue Defaults** are three pages that set the starting values of new components. The file and the routing matrix are always set per cue. Changing a default does not change existing cues.
 
-| Field | Factory |
-|-------|---------|
-| Volume | 1.0 |
-| Pan | 0 (center) |
-| Loop | false |
+## Audio Defaults
+
+| Setting | Factory default |
+|---------|-----------------|
+| Output | Preferred output patch |
+| Volume | 0 dB |
+| Pan | Centre |
+| Loop | Off |
 | Play count | 1 |
-| Fade in/out | 0 |
-| Output mode | Preferred patch |
+| Fade in / Fade out | 0 |
 
-## Video
+## Video Defaults
 
-| Field | Factory |
-|-------|---------|
-| Expand | IgnoreSize |
-| Stretch | KeepAspectCentered |
-| Opacity | 1 |
-| Loop | false |
+| Setting | Factory default |
+|---------|-----------------|
+| Target layer | First available |
+| Expand | Ignore size |
+| Stretch | Keep aspect, centred |
+| Opacity | 100 % |
+| Loop | Off |
 | Play count | 1 |
-| Use embedded audio | true |
-| Target layer mode | First available / specific / none |
+| Image duration | 0 (stay up until stopped) |
+| Use audio (embedded) | On |
+| Audio output, volume, pan | Preferred patch, 0 dB, centre |
+| Fade in / Fade out | 0 |
 
-## Text
+## Text Defaults
 
-Typography, alignment, duration, style, and fades as configured in Text defaults UI (system defaults mirror inspector factory values).
+| Setting | Factory default |
+|---------|-----------------|
+| Target layer | First available |
+| Duration | 0 (stay up until stopped) |
+| Opacity | 100 % |
+| Use BBCode | Off |
+| Font name | Default font |
+| Font size | 48 |
+| Font colour | White |
+| H / V alignment | Centre / Centre |
+| Autowrap | On |
+| Margins | 16 |
+| Outline size / colour | 0 / black |
+| Background | Off; colour black at 55 % |
+| Fade in / Fade out | 0 |
 
 ## Related
 
-- [Audio components](../audio/audio-components.md)  
-- [Video components](../video/video-components.md)  
+- [Audio cues](../audio/audio-components.md)
+- [Video cues](../video/video-components.md)
+- [Text overlays](../video/text-overlays.md)

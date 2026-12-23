@@ -110,3 +110,14 @@
 .cue2-doc-version--stale .cue2-doc-version__value {
   color: #fac34c;
 }
+/* Keep doc screenshots and GIFs at a comfortable size. */
+.markdown img {
+  display: block;
+  max-width: min(100%, 720px);
+  max-height: 480px;
+  height: auto;
+  object-fit: contain;
+  margin: 1rem auto;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}

@@ -1,19 +1,23 @@
 ---
 sidebar_label: OSC command reference
 title: OSC command reference
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Built-in OSC commands and hierarchical aliases.
 ---
 
 # OSC command reference
 
-Built-in handlers are registered in Cue2’s OSC listen path. App-wide Input Map actions also have factory OSC addresses and may be rebound in the [OSC Input Map](./osc-input-map.md).
+These are the OSC messages Cue2 understands when the [OSC listener](./osc-listen.md) is on. Addresses are case-sensitive. If you set a **Session name**, put it in front, e.g. `/MyShow/GoNum 12`.
 
-Argument forms often accept either OSC args or path suffixes (e.g. `/GoNum/1.2` style patterns where documented in-app). Prefer testing against the live log.
+The cue can be given as an OSC argument or as an extra path part: `/GoNum 12` and `/GoNum/12` do the same thing. Commands that look a cue up by number or name act on **every** matching cue.
+
+**Double Go Protection** (Settings → General) also applies to the `/Go…` commands and to [cue OSC triggers](../fundamentals/triggers.md#osc): a second GO inside the protection time is ignored and logged.
+
+Use the **OSC Receive Monitor** on the listener page to check what arrives.
 
 ## Input Map defaults
 
-These addresses fire the same project actions as the keyboard Input Map (`Go`, `StopAll`, `EditMode`, …). They are show-scoped and can be rebound or cleared.
+These addresses trigger the same actions as the keyboard shortcuts. They are the factory bindings of the [OSC Input Map](./osc-input-map.md), saved with the show, and you can change or clear them. Built-in commands below are checked first, so an Input Map binding can't take over a built-in address.
 
 | Address | Action |
 |---------|--------|
@@ -54,11 +58,11 @@ These addresses fire the same project actions as the keyboard Input Map (`Go`, `
 
 | Pattern | Description |
 |---------|-------------|
-| `/StopID … [fade]` | Stop by id |
+| `/StopID … [fade]` | Stop by id, with an optional fade time in seconds |
 | `/StopNum …` | Stop by number |
 | `/StopName …` | Stop by name |
 | `/StopSelected [fade]` | Stop selected |
-| `/HardStopID …` | Hard stop by id |
+| `/HardStopID\|Num\|Name …` | Hard stop (no fade) |
 | `/HardStopSelected` | Hard stop selected |
 | `/StopAllHard` | Hard stop all playing |
 | `/PauseID\|Num\|Name\|Selected` | Pause |
@@ -128,9 +132,13 @@ Locked layers reject changes.
 
 | Pattern | Description |
 |---------|-------------|
-| `/MidiPanic` | All Notes/Sound Off via MIDI manager |
+| `/MidiPanic` | All Notes Off / All Sound Off on every open MIDI output |
+
+## Timecode
+
+An [OSC timecode input](../settings/timecode.md) listens on its own address (default `/timecode`). It is not a built-in command; see the timecode page for the message format.
 
 ## Related
 
 - [OSC overview](./osc-overview.md)  
-- [OSC listen](./osc-listen.md)  
+- [OSC Listener](./osc-listen.md)  

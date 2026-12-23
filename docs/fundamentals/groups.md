@@ -1,7 +1,7 @@
 ---
 sidebar_label: Groups
 title: Groups and hierarchy
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Nesting cues under group shells.
 ---
 
@@ -26,7 +26,9 @@ A **group** is a cue shell whose **child cues** nest underneath it in the cuelis
 2. **Edit → Group Selected** (default Ctrl+G).  
 3. Cue2 inserts a new group shell at the anchor position and reparents the selection.
 
-Drag-and-drop of multiple files can optionally wrap them in one group (file drop options).
+Dragging a cue onto the middle of another cue (**Make child of**) also makes a group. Dropping several files or folders can wrap them in one group or keep the folder tree as groups. See [Importing media](./importing-media.md).
+
+Groups can be nested up to **256** levels deep.
 
 ## Expand and collapse
 
@@ -40,7 +42,17 @@ Collapsed groups hide nested shells in the list without deleting them.
 
 ## Duration
 
-A parent’s content duration accounts for **children** as part of the hierarchy model. Exact rollup follows the playback engine’s rules for nested active cues — treat the timeline inspector as ground truth for complex nests.
+A parent's duration includes its children: the parent lasts until its longest-running child (including that child's pre-wait) has finished. The Timeline inspector tab shows exactly how a group's children line up.
+
+## Playing a group
+
+GO on a group starts the group's own components, then starts its children when the group's content begins. Children with continue or follow chain to their next sibling inside the group.
+
+[Preload standby cue](../settings/general.md#media) does not preload groups with more than 16 cues.
+
+## Solo inside groups
+
+A cue with **Solo** set stops other playing cues when it starts, but never its own parent group or its own sequence. See [Cues](./cues.md#solo).
 
 ## Nesting and sequences
 

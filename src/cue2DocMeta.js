@@ -7,9 +7,9 @@
  *    (see tools/set-cue2-version.py and docs/project/contributing.md).
  *
  * Display format: v{major}.{minor}.{patch}:{CodeName}
- * Example: v0.1.1:StripyHat  (maps to Version.cs 0.1.1 / CodeName StripyHat)
+ * Example: v0.2.0:Heaviside  (maps to Version.cs 0.2.0 / CodeName Heaviside)
  */
-export const CUE2_CURRENT_VERSION = 'v0.1.1:StripyHat';
+export const CUE2_CURRENT_VERSION = 'v0.2.0:Heaviside';
 
 /**
  * Front-matter key used on every Markdown page under docs/.

@@ -1,7 +1,7 @@
 ---
 sidebar_label: Formats & images
 title: Formats and still images
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Video and image extensions aligned with Cue2’s FFmpeg 8.x natives.
 ---
 
@@ -9,7 +9,7 @@ description: Video and image extensions aligned with Cue2’s FFmpeg 8.x natives
 
 ## How support works
 
-Motion video and still images both use the **video component** pipeline and **FFmpeg** decode (frames to RGBA for present). File dialogs and drag-and-drop use:
+Motion video and still images both use the **video component** pipeline and **FFmpeg** decode (see [Decode & present](./technical-decode-and-present.md)). Subtitle files are covered in [Subtitles & captions](./subtitles.md). File dialogs and drag-and-drop use:
 
 | List | Role |
 |------|------|

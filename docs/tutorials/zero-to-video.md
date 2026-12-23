@@ -1,7 +1,7 @@
 ---
 sidebar_label: Zero to video
 title: Tutorial — Zero to video
-cue2_version: v0.1.1:StripyHat
+cue2_version: v0.2.0:Heaviside
 description: Configure a layer, add video, and play to an output window.
 ---
 
@@ -18,9 +18,9 @@ Show a video (or still image) on a house output.
 
 ### 1. Configure canvas and a layer
 
-1. Open **Settings → Canvas editor**.  
+1. Open **Settings → Video/Image → Canvas Editor**.  
 2. Confirm **canvas size** (default 1920×1080).  
-3. Ensure a **screen** (output window) exists and is positioned on the canvas.  
+3. Make sure there is a **screen**, positioned on the canvas, with its **Output** set to the display you want.  
 4. Add a **target layer** if none exists; note its name/id.  
 5. Optionally enable the **test pattern** to verify alignment, then disable it.
 
@@ -35,10 +35,10 @@ New session (if needed). Drop a video file on the cuelist, or add a video compon
 
 ### 3. Target the layer
 
-In the **Video** inspector:
+In the **Visual** inspector:
 
 1. Confirm the file path.  
-2. Set **target layer** to the layer you created (not “No Output”).  
+2. Set **Target Layer** to the layer you created.  
 3. Leave layout at defaults (letterbox-style fit) unless you need fill/stretch.
 
 <!-- IMAGE: tutorials/zero-to-video-02-cue.png
@@ -48,7 +48,7 @@ In the **Video** inspector:
 
 ### 4. Show the output window
 
-Output windows are created for configured screens. Bring the output to the correct monitor (fullscreen as needed for the venue).
+Each screen opens its own output window on the display chosen in the Canvas Editor. If nothing shows, check **Settings → Video/Image**: **Close all displays** and **Blackout** must be off.
 
 ### 5. GO
 
